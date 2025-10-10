@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { derivativeRequestSchema, type DerivativeRequest, type CalculationResult } from "@shared/schema";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequestJson } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -32,7 +32,7 @@ export default function DerivativePage() {
 
   const mutation = useMutation({
     mutationFn: (data: DerivativeRequest) => 
-      apiRequest<CalculationResult>("POST", "/api/calculate/derivative", data),
+      apiRequestJson<CalculationResult>("POST", "/api/calculate/derivative", data),
     onSuccess: (data) => {
       setResult(data);
     },

@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
 import { complexNumberSchema, type ComplexNumberOperation, type CalculationResult } from "@shared/schema";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequestJson } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -37,7 +37,7 @@ export default function ComplexPage() {
 
   const mutation = useMutation({
     mutationFn: (data: ComplexNumberOperation) => 
-      apiRequest<CalculationResult>("POST", "/api/calculate/complex", data),
+      apiRequestJson<CalculationResult>("POST", "/api/calculate/complex", data),
     onSuccess: (data) => {
       setResult(data);
     },
